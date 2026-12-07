@@ -20,7 +20,7 @@
             font-family: 'Segoe UI', system-ui, sans-serif;
             margin: 0; padding: 20px 10px; color: var(--text);
         }
-        .app-container { max-width: 1000px; margin: 0 auto; }
+        .app-container { max-width: 1120px; margin: 0 auto; }
         .top-bar, .bottom-bar { text-align: center; margin: 20px 0; }
         .btn {
             background-color: var(--primary); color: white; border: none;
@@ -156,8 +156,8 @@
             text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.4px;
         }
         
-        .amort-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 13px; background: rgba(255,255,255,0.95); }
-        .amort-table th, .amort-table td { border: 1px solid #e2dad6; padding: 10px 12px; text-align: center; }
+        .amort-table { width: 100%; border-collapse: collapse; margin-top: 5px; font-size: 12px; background: rgba(255,255,255,0.95); }
+        .amort-table th, .amort-table td { border: 1px solid #e2dad6; padding: 8px 8px; text-align: center; }
         .amort-table th { background-color: var(--primary); color: white; font-weight: 600; }
         .amort-table tr:nth-child(even) { background-color: rgba(249,246,245,0.95); }
         .amort-table tr.apertura-row { background-color: rgba(244,240,239,0.95) !important; font-weight: 600; }
@@ -174,6 +174,19 @@
         .amort-table tr.reestructura-row { background-color: rgba(21,101,192,0.07) !important; border-left: 4px solid #1565c0; }
         .amort-table tr.liquidado-row { background-color: rgba(120,120,120,0.07) !important; color: #666; }
 
+        .col-saldo-por-pagar {
+            font-weight: 600;
+            color: #444;
+        }
+        .col-saldo-pagado {
+            font-weight: 700;
+            color: #2e7d32;
+        }
+        .col-saldo-actual {
+            font-weight: 700;
+            background-color: rgba(169, 52, 27, 0.03);
+        }
+
         .estado-pill { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
         .estado-pagado { background: #e8f5e9; color: #2e7d32; }
         .estado-pendiente { background: #fbe9e7; color: #a9341b; }
@@ -185,10 +198,19 @@
            ========================= */
         .firma-finanzas {
             width: 320px;
-            margin: 100px auto 30px auto;
+            margin: 35px auto 15px auto;
             text-align: center;
             position: relative;
             z-index: 6;
+        }
+        .firma-imagen {
+            display: block;
+            max-width: 195px;
+            max-height: 88px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 6px auto;
+            object-fit: contain;
         }
         .firma-linea {
             width: 100%;
@@ -206,6 +228,18 @@
             color: var(--primary);
             font-weight: 600;
             margin-top: 3px;
+        }
+
+        /* PIE DE PÁGINA A LA DERECHA */
+        .doc-footer-code {
+            text-align: right;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #777777;
+            margin-top: 12px;
+            position: relative;
+            z-index: 6;
         }
 
         /* =========================================================
@@ -279,9 +313,9 @@
             .reestructura-summary { margin-top: 6px !important; padding-top: 6px !important; }
             .reestructura-summary-title { font-size: 7.5px !important; margin-bottom: 4px !important; }
             
-            .amort-table { width: 100% !important; margin: 0 !important; border-collapse: collapse !important; font-size: 8px !important; background: #fff !important; }
-            .amort-table th { padding: 3px 4px !important; font-size: 8px !important; background: var(--primary) !important; color: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            .amort-table td { padding: 2.5px 4px !important; font-size: 8px !important; border: 1px solid #ddd5d0 !important; }
+            .amort-table { width: 100% !important; margin: 0 !important; border-collapse: collapse !important; font-size: 7px !important; background: #fff !important; }
+            .amort-table th { padding: 3px 2px !important; font-size: 7px !important; background: var(--primary) !important; color: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .amort-table td { padding: 2.5px 2px !important; font-size: 7px !important; border: 1px solid #ddd5d0 !important; }
             
             .amort-table tr:nth-child(even) { background: #faf8f6 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .amort-table tr.apertura-row { background: #f5f2f0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -293,12 +327,27 @@
             
             .firma-finanzas {
                 width: 240px !important;
-                margin: 55px auto 15px auto !important;
+                margin: 14px auto 4px auto !important;
                 page-break-inside: avoid !important;
+            }
+            .firma-imagen {
+                max-width: 135px !important;
+                max-height: 44px !important;
+                margin: 0 auto 6px auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             .firma-linea { border-top: 1px solid #333 !important; margin-bottom: 3px !important; }
             .firma-cargo { font-size: 8px !important; line-height: 1.1 !important; }
             .firma-subtitulo { font-size: 7px !important; line-height: 1 !important; margin-top: 2px !important; }
+
+            .doc-footer-code {
+                text-align: right !important;
+                font-size: 7px !important;
+                color: #666 !important;
+                margin-top: 4px !important;
+                page-break-inside: avoid !important;
+            }
         }
     </style>
 </head>
@@ -329,7 +378,7 @@
                     <input type="text" id="dato_nombre" placeholder="Nombre(s) y apellidos" oninput="calcularTabla()">
                 </div>
                 <div class="field col-span-3">
-                    <label>Número de préstamo</label>
+                    <label>Número de empleado / clave</label>
                     <input type="text" id="dato_numempleado" placeholder="Ej. 0451" oninput="calcularTabla()">
                 </div>
                 <div class="field col-span-3">
@@ -498,8 +547,10 @@
                             <th>Fecha de Descuento</th>
                             <th>Capital</th>
                             <th>Interés (Mensual)</th>
+                            <th>Saldo por Pagar</th>
                             <th>Pago Quincenal</th>
-                            <th>Saldo Restante</th>
+                            <th>Saldo Pagado Actual</th>
+                            <th>Saldo Pendiente Actual</th>
                             <th>Estado</th>
                         </tr>
                     </thead>
@@ -510,6 +561,7 @@
         
         <!-- FIRMA SECRETARÍA DE FINANZAS -->
         <div class="firma-finanzas">
+            <img src="firma.png" class="firma-imagen" alt="Firma Secretaría de Finanzas">
             <div class="firma-linea"></div>
             <div class="firma-cargo">
                 Andrea Lucina Arvizu Díaz <br>
@@ -519,6 +571,9 @@
                 X COMITÉ EJECUTIVO ESTATAL
             </div>
         </div>
+
+        <!-- PIE DE PÁGINA A LA DERECHA -->
+        <div class="doc-footer-code">XCEE-SCTF26</div>
     </div>
 </div>
 
@@ -667,7 +722,7 @@
         tbody.innerHTML = '';
 
         if (!reestructuraActiva) {
-            // MODO NORMAL: ESTADO DE CUENTA DEL PRÉSTAMO VIGENTE (CON ABONOS EXTRA APLICADOS AL SALDO)
+            // MODO NORMAL: ESTADO DE CUENTA DEL PRÉSTAMO VIGENTE
             document.getElementById('titulo_documento').textContent = 'ESTADO DE CUENTA DE PRÉSTAMO';
             document.getElementById('titulo_tabla').textContent = '4. DETALLE DE DESCUENTOS QUINCENALES';
 
@@ -679,8 +734,10 @@
                 <td>—</td>
                 <td>${moneda(0)}</td>
                 <td>${moneda(0)}</td>
+                <td class="col-saldo-por-pagar">${moneda(totalPagar)}</td>
                 <td>${moneda(0)}</td>
-                <td style="font-weight: bold; color: var(--primary-dark);">${moneda(totalPagar)}</td>
+                <td class="col-saldo-pagado">${moneda(0)}</td>
+                <td class="col-saldo-actual" style="color: var(--primary-dark);">${moneda(totalPagar)}</td>
                 <td><span class="estado-pill estado-inicio">Total Préstamo</span></td>
             `;
             tbody.appendChild(trInicio);
@@ -692,7 +749,7 @@
             }
             if (targetIndex === -1 && fechasArray.length > 0) { targetIndex = fechasArray.length - 1; }
 
-            let saldoInsoluto = totalPagar;
+            let saldoActual = totalPagar;
             let abonoAplicadoEnTabla = false;
             let yaMarcoApto = false;
 
@@ -702,49 +759,62 @@
                 let esPagada = fechaFilaObj ? fechaFilaObj <= corte : false;
                 let esActual = (i - 1) === targetIndex;
 
-                saldoInsoluto -= pagoQuincenal;
+                // Saldo disponible antes de restar el pago quincenal (y abono extra si aplica en esta fila)
+                let saldoPorPagarFila = saldoActual;
 
-                // Descontar el abono extra acumulado justo en la última quincena pagada (o al inicio si aún no vence la 1ra)
                 let etiquetaAbono = '';
                 if (!abonoAplicadoEnTabla && abonoExtra > 0) {
                     if ((esPagada && i === quincenasPagadasCount) || (quincenasPagadasCount === 0 && i === 1)) {
-                        saldoInsoluto -= abonoExtra;
+                        saldoPorPagarFila = Math.max(0, saldoPorPagarFila - abonoExtra);
                         abonoAplicadoEnTabla = true;
                         etiquetaAbono = `<br><span class="reestructura-badge" style="background:#2e7d32;">Abono Extra: -${moneda(abonoExtra)}</span>`;
                     }
                 }
 
-                if (saldoInsoluto < 0.01) { saldoInsoluto = 0; }
+                let saldoRestanteFila = Math.max(0, saldoPorPagarFila - pagoQuincenal);
+                if (saldoRestanteFila < 0.01) { saldoRestanteFila = 0; }
+                saldoActual = saldoRestanteFila;
+
+                let saldoPagadoFila = Math.min(totalPagar, totalPagar - saldoActual);
+                if (totalPagar - saldoPagadoFila < 0.01) { saldoPagadoFila = totalPagar; }
 
                 // Detectar en qué fila se cruza el umbral del 50% para reestructurar
-                let pagadoHastaEstaFila = totalPagar - saldoInsoluto;
                 let marcaAptoFila = false;
-                if (!yaMarcoApto && (pagadoHastaEstaFila + 0.01) >= umbralReestructura && saldoInsoluto > 0.01) {
+                if (!yaMarcoApto && (saldoPagadoFila + 0.01) >= umbralReestructura && saldoActual > 0.01) {
                     marcaAptoFila = true;
                     yaMarcoApto = true;
                 }
 
+                let esLiquidadaAnticipada = !esPagada && saldoActual === 0;
+
                 let tr = document.createElement('tr');
-                if (esActual) { tr.className = 'current-row'; }
+                if (esActual && saldoActual > 0) { tr.className = 'current-row'; }
                 else if (marcaAptoFila) { tr.className = 'reestructura-row'; }
+                else if (esLiquidadaAnticipada) { tr.className = 'liquidado-row'; }
                 else if (esPagada) { tr.className = 'pagado-row'; }
 
                 let badgesHtml = '';
-                if (esActual && saldoInsoluto > 0) { badgesHtml += '<span class="current-badge">Próximo Pago</span>'; }
+                if (esActual && saldoActual > 0) { badgesHtml += '<span class="current-badge">Próximo Pago</span>'; }
                 if (marcaAptoFila) { badgesHtml += '<br><span class="reestructura-badge">Apto para Reestructura</span>'; }
                 badgesHtml += etiquetaAbono;
 
                 let estadoHtml = esPagada
                     ? '<span class="estado-pill estado-pagado">Pagado</span>'
-                    : '<span class="estado-pill estado-pendiente">Pendiente</span>';
+                    : (saldoActual === 0
+                        ? '<span class="estado-pill estado-liquidado">Liquidado</span>'
+                        : '<span class="estado-pill estado-pendiente">Pendiente</span>');
+
+                let colorSaldoActual = saldoActual === 0 ? '#2e7d32' : 'var(--primary-dark)';
 
                 tr.innerHTML = `
                     <td style="font-weight: bold; line-height: 1.4;">${i} ${badgesHtml}</td>
                     <td>${formatearFecha(fechaFila)}</td>
                     <td>${moneda(capitalQuincenal)}</td>
                     <td>${moneda(interesQuincenal)}</td>
+                    <td class="col-saldo-por-pagar">${moneda(saldoPorPagarFila)}</td>
                     <td style="font-weight: bold; color: var(--primary);">${moneda(pagoQuincenal)}</td>
-                    <td>${moneda(saldoInsoluto)}</td>
+                    <td class="col-saldo-pagado">${moneda(saldoPagadoFila)}</td>
+                    <td class="col-saldo-actual" style="color: ${colorSaldoActual};">${moneda(saldoActual)}</td>
                     <td>${estadoHtml}</td>
                 `;
                 tbody.appendChild(tr);
@@ -790,10 +860,11 @@
             trLiq.innerHTML = `
                 <td style="font-weight: bold;">—</td>
                 <td>${formatearFecha(corteStr)}</td>
-                <td colspan="3" style="font-weight: 700; text-align: left;">
+                <td colspan="4" style="font-weight: 700; text-align: left;">
                     LIQUIDACIÓN PRÉSTAMO ANTERIOR POR REESTRUCTURA (Neto entregado al trabajador: ${moneda(Math.max(0, netoEntregar))})
                 </td>
-                <td style="font-weight: bold;">${moneda(saldoLiquidado)}</td>
+                <td class="col-saldo-pagado">${moneda(saldoLiquidado)}</td>
+                <td class="col-saldo-actual" style="color: #2e7d32;">$0.00</td>
                 <td><span class="estado-pill estado-liquidado">Liquidado</span></td>
             `;
             tbody.appendChild(trLiq);
@@ -806,8 +877,10 @@
                 <td>—</td>
                 <td>${moneda(0)}</td>
                 <td>${moneda(0)}</td>
+                <td class="col-saldo-por-pagar">${moneda(reTotalPagar)}</td>
                 <td>${moneda(0)}</td>
-                <td style="font-weight: bold; color: var(--primary-dark);">${moneda(reTotalPagar)}</td>
+                <td class="col-saldo-pagado">${moneda(0)}</td>
+                <td class="col-saldo-actual" style="color: var(--primary-dark);">${moneda(reTotalPagar)}</td>
                 <td><span class="estado-pill estado-inicio">Total Préstamo</span></td>
             `;
             tbody.appendChild(trReInicio);
@@ -817,8 +890,12 @@
             let reSaldoInsoluto = reTotalPagar;
 
             for (let i = 1; i <= reQuincenas; i++) {
-                reSaldoInsoluto -= rePagoQuincenal;
+                let reSaldoPorPagarFila = reSaldoInsoluto;
+                reSaldoInsoluto = Math.max(0, reSaldoPorPagarFila - rePagoQuincenal);
                 if (reSaldoInsoluto < 0.01) { reSaldoInsoluto = 0; }
+
+                let reSaldoPagado = Math.min(reTotalPagar, reTotalPagar - reSaldoInsoluto);
+                if (reTotalPagar - reSaldoPagado < 0.01) { reSaldoPagado = reTotalPagar; }
 
                 let esPrimera = i === 1;
                 let tr = document.createElement('tr');
@@ -831,8 +908,10 @@
                     <td>${formatearFecha(reFechaTemp)}</td>
                     <td>${moneda(reCapitalQuincenal)}</td>
                     <td>${moneda(reInteresQuincenal)}</td>
+                    <td class="col-saldo-por-pagar">${moneda(reSaldoPorPagarFila)}</td>
                     <td style="font-weight: bold; color: var(--primary);">${moneda(rePagoQuincenal)}</td>
-                    <td>${moneda(reSaldoInsoluto)}</td>
+                    <td class="col-saldo-pagado">${moneda(reSaldoPagado)}</td>
+                    <td class="col-saldo-actual" style="color: var(--primary-dark);">${moneda(reSaldoInsoluto)}</td>
                     <td><span class="estado-pill estado-pendiente">Pendiente</span></td>
                 `;
                 tbody.appendChild(tr);
