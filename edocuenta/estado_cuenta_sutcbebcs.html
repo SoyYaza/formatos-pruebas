@@ -58,7 +58,7 @@
         .watermark-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: url('formatos-pruebas/edocuenta/SUTCBEBCS.png') no-repeat center center;
+            background: url('SUTCBEBCS.png') no-repeat center center;
             background-size: 48%;
             opacity: 0.05;
             pointer-events: none;
@@ -238,7 +238,7 @@
             .watermark-overlay {
                 position: absolute !important;
                 top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
-                background: url('formatos-pruebas/edocuenta/SUTCBEBCS.png') no-repeat center center !important;
+                background: url('SUTCBEBCS.png') no-repeat center center !important;
                 background-size: 42% !important;
                 opacity: 0.045 !important;
                 pointer-events: none !important;
@@ -309,7 +309,7 @@
         <div class="watermark-overlay"></div>
 
         <!-- LOGOTIPO INSTITUCIONAL -->
-        <img src="formatos-pruebas/edocuenta/SUTCBEBCS.png" class="logo-institucional" alt="Logo SUTCBEBCS">
+        <img src="SUTCBEBCS.png" class="logo-institucional" alt="Logo SUTCBEBCS">
 
         <div class="header">
             <h1>Sindicato Único de Trabajadores del Colegio de Bachilleres<br>del Estado de Baja California Sur</h1>
@@ -327,6 +327,10 @@
                 <div class="field col-span-6">
                     <label>Nombre completo del trabajador</label>
                     <input type="text" id="dato_nombre" placeholder="Nombre(s) y apellidos" oninput="calcularTabla()">
+                </div>
+                <div class="field col-span-3">
+                    <label>Número de control de préstamo</label>
+                    <input type="text" id="dato_numempleado" placeholder="Ej. 0451" oninput="calcularTabla()">
                 </div>
                 <div class="field col-span-3">
                     <label>RFC (opcional)</label>
@@ -372,7 +376,7 @@
                 <div class="field col-span-12" style="margin-top: 5px;">
                     <label class="checkbox-card" for="chk_reestructura">
                         <input type="checkbox" id="chk_reestructura" onchange="toggleReestructura()">
-                        <span>APLICAR REESTRUCTURACIÓN DE PRÉSTAMO</span>
+                        <span>SIMULAR / APLICAR REESTRUCTURACIÓN DE PRÉSTAMO</span>
                     </label>
                     <div id="alerta_elegibilidad" class="status-banner banner-warn"></div>
                 </div>
