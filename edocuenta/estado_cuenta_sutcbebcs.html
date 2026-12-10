@@ -117,9 +117,20 @@
             display: flex; align-items: center; gap: 10px; background: #fff;
             border: 1px solid #d8d0cc; border-radius: 6px; padding: 10px 14px;
             cursor: pointer; font-weight: 700; font-size: 13px; color: var(--primary-dark);
+            transition: opacity 0.2s, background-color 0.2s;
         }
         .checkbox-card input[type="checkbox"] {
             width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;
+        }
+        .checkbox-card.is-disabled {
+            background: #f2efee;
+            border-color: #e0d8d5;
+            color: #8c7f7a;
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .checkbox-card.is-disabled input[type="checkbox"] {
+            cursor: not-allowed;
         }
 
         .status-banner {
@@ -331,9 +342,9 @@
                 page-break-inside: avoid !important;
             }
             .firma-imagen {
-                max-width: 135px !important;
-                max-height: 44px !important;
-                margin: 0 auto 6px auto !important;
+                max-width: 155px !important;
+                max-height: 64px !important;
+                margin: 0 auto 4px auto !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -423,8 +434,8 @@
 
                 <!-- CONTROL DE REESTRUCTURACIÓN -->
                 <div class="field col-span-12" style="margin-top: 5px;">
-                    <label class="checkbox-card" for="chk_reestructura">
-                        <input type="checkbox" id="chk_reestructura" onchange="toggleReestructura()">
+                    <label class="checkbox-card is-disabled" id="lbl_chk_reestructura" for="chk_reestructura">
+                        <input type="checkbox" id="chk_reestructura" disabled onchange="toggleReestructura()">
                         <span>SIMULAR / APLICAR REESTRUCTURACIÓN DE PRÉSTAMO</span>
                     </label>
                     <div id="alerta_elegibilidad" class="status-banner banner-warn"></div>
@@ -625,15 +636,29 @@
     document.getElementById('dato_emision').value = hoyRef.toISOString().split('T')[0];
     document.getElementById('re_fecha').value = obtenerSiguienteQuincena(hoyRef.toISOString().split('T')[0]);
 
-    function toggleReestructura() {
-        let activo = document.getElementById('chk_reestructura').checked;
+    function sincronizarVisibilidadReestructura() {
+        let chk = document.getElementById('chk_reestructura');
+        let activo = !chk.disabled && chk.checked;
         document.getElementById('panel_reestructura').style.display = activo ? 'grid' : 'none';
         document.getElementById('bloque_resumen_reestructura').style.display = activo ? 'block' : 'none';
-        if (activo) {
+    }
+
+    function toggleReestructura() {
+        let chk = document.getElementById('chk_reestructura');
+        if (chk.disabled) {
+            chk.checked = false;
+            sincizarVisibilidadReestructura();
+            return;
+        }
+        if (chk.checked) {
             let emisionStr = document.getElementById('dato_emision').value || hoyRef.toISOString().split('T')[0];
             document.getElementById('re_fecha').value = obtenerSiguienteQuincena(emisionStr);
         }
         calcularTabla();
+    }
+
+    function sincizarVisibilidadReestructura() {
+        sincronizarVisibilidadReestructura();
     }
 
     function calcularTabla() {
@@ -705,6 +730,19 @@
         let esAptoAhora = (pagadoAcumulado + 0.01) >= umbralReestructura && pendienteAcumulado > 0.01;
         let faltanteParaReestructura = Math.max(0, umbralReestructura - pagadoAcumulado);
 
+        // Bloquear o habilitar el checkbox según elegibilidad
+        let chkReestructura = document.getElementById('chk_reestructura');
+        let lblChkReestructura = document.getElementById('lbl_chk_reestructura');
+        if (esAptoAhora) {
+            chkReestructura.disabled = false;
+            lblChkReestructura.classList.remove('is-disabled');
+        } else {
+            chkReestructura.disabled = true;
+            chkReestructura.checked = false;
+            lblChkReestructura.classList.add('is-disabled');
+        }
+        sincronizarVisibilidadReestructura();
+
         let alertaEl = document.getElementById('alerta_elegibilidad');
         if (pendienteAcumulado <= 0.01) {
             alertaEl.className = 'status-banner banner-ok';
@@ -717,7 +755,7 @@
             alertaEl.textContent = `AÚN NO ALCANZA EL 50% REQUERIDO: Lleva cubierto ${moneda(pagadoAcumulado)} de ${moneda(umbralReestructura)} necesarios. Faltan ${moneda(faltanteParaReestructura)} (puede cubrirlos con abonos extra).`;
         }
 
-        let reestructuraActiva = document.getElementById('chk_reestructura').checked;
+        let reestructuraActiva = !chkReestructura.disabled && chkReestructura.checked;
         let tbody = document.getElementById('tabla_amortizacion');
         tbody.innerHTML = '';
 
