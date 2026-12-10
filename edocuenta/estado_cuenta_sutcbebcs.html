@@ -508,16 +508,8 @@
                     <div class="reestructura-summary-title">Resumen de Operación de Reestructuración</div>
                     <div class="summary-box">
                         <div class="summary-item">
-                            <span class="summary-label">Nuevo Préstamo Autorizado</span>
+                            <span class="summary-label">Nuevo Préstamo Autorizado (Capital)</span>
                             <span id="re_res_monto" class="summary-value" style="color: #2c3e50;">$0.00</span>
-                        </div>
-                        <div class="summary-item">
-                            <span class="summary-label">Menos: Saldo Liquidado Anterior</span>
-                            <span id="re_res_liquidado" class="summary-value" style="color: var(--primary);">-$0.00</span>
-                        </div>
-                        <div class="summary-item">
-                            <span class="summary-label">Neto a Entregar al Trabajador</span>
-                            <span id="re_res_neto" class="summary-value" style="color: #2e7d32;">$0.00</span>
                         </div>
                         <div class="summary-item">
                             <span class="summary-label">Nuevo Interés Total (1% Mensual)</span>
@@ -526,6 +518,14 @@
                         <div class="summary-item">
                             <span class="summary-label">Nuevo Total a Pagar</span>
                             <span id="re_res_total" class="summary-value" style="color: #2c3e50;">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Menos: Saldo Liquidado Anterior</span>
+                            <span id="re_res_liquidado" class="summary-value" style="color: var(--primary);">-$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Neto a Entregar al Trabajador</span>
+                            <span id="re_res_neto" class="summary-value" style="color: #2e7d32;">$0.00</span>
                         </div>
                         <div class="summary-item">
                             <span class="summary-label">Nuevo Pago Fijo Quincenal</span>
@@ -820,7 +820,7 @@
                 tbody.appendChild(tr);
             }
         } else {
-            // MODO REESTRUCTURACIÓN: LIQUIDA EL SALDO PENDIENTE REAL Y PROYECTA EL NUEVO PRÉSTAMO
+            // MODO REESTRUCTURACIÓN: LIQUIDA EL SALDO PENDIENTE REAL DESDE EL NUEVO TOTAL CON INTERESES Y PROYECTA EL NUEVO PRÉSTAMO
             document.getElementById('titulo_documento').textContent = 'ESTADO DE CUENTA Y REESTRUCTURACIÓN DE PRÉSTAMO';
             document.getElementById('titulo_tabla').textContent = '4. DETALLE DE DESCUENTOS QUINCENALES (NUEVO PRÉSTAMO REESTRUCTURADO)';
 
@@ -833,8 +833,6 @@
             document.getElementById('lbl_re_quincenas').textContent = reQuincenas;
 
             let reFechaInicio = document.getElementById('re_fecha').value;
-            let saldoLiquidado = pendienteAcumulado;
-            let netoEntregar = reMonto - saldoLiquidado;
 
             let reInteresTotal = reMonto * 0.01 * (reQuincenas / 2);
             let reTotalPagar = reMonto + reInteresTotal;
@@ -842,16 +840,19 @@
             let reCapitalQuincenal = reQuincenas > 0 ? reMonto / reQuincenas : 0;
             let reInteresQuincenal = reQuincenas > 0 ? reInteresTotal / reQuincenas : 0;
 
+            let saldoLiquidado = pendienteAcumulado;
+            let netoEntregar = reTotalPagar - saldoLiquidado;
+
             document.getElementById('re_res_monto').textContent = moneda(reMonto);
-            document.getElementById('re_res_liquidado').textContent = '-' + moneda(saldoLiquidado);
-            document.getElementById('re_res_neto').textContent = moneda(Math.max(0, netoEntregar));
             document.getElementById('re_res_interes').textContent = moneda(reInteresTotal);
             document.getElementById('re_res_total').textContent = moneda(reTotalPagar);
+            document.getElementById('re_res_liquidado').textContent = '-' + moneda(saldoLiquidado);
+            document.getElementById('re_res_neto').textContent = moneda(Math.max(0, netoEntregar));
             document.getElementById('re_res_pago_q').textContent = moneda(rePagoQuincenal);
 
             if (netoEntregar < 0) {
                 alertaEl.className = 'status-banner banner-err';
-                alertaEl.textContent = `ATENCIÓN: El nuevo monto solicitado (${moneda(reMonto)}) no alcanza a cubrir el saldo pendiente anterior (${moneda(saldoLiquidado)}).`;
+                alertaEl.textContent = `ATENCIÓN: El nuevo total con intereses (${moneda(reTotalPagar)}) no alcanza a cubrir el saldo pendiente anterior (${moneda(saldoLiquidado)}).`;
             }
 
             // Fila resumen de liquidación del préstamo anterior
